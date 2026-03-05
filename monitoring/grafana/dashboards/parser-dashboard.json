@@ -1,0 +1,80 @@
+{
+  "dashboard": {
+    "title": "Review Parser Metrics",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Parsing Requests Total",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "parser_requests_total",
+            "legendFormat": "Total Requests"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Success vs Failed Requests",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "parser_requests_success",
+            "legendFormat": "Success"
+          },
+          {
+            "expr": "parser_requests_failed",
+            "legendFormat": "Failed"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Parsing Time (seconds)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "parser_parsing_time_seconds_sum / parser_parsing_time_seconds_count",
+            "legendFormat": "Avg Parsing Time"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "DB Saves Total",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "parser_db_saves_total"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "JVM Memory Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "jvm_memory_used_bytes{area=\"heap\"}",
+            "legendFormat": "Heap Used"
+          },
+          {
+            "expr": "jvm_memory_max_bytes{area=\"heap\"}",
+            "legendFormat": "Heap Max"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "GC Pause Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "jvm_gc_pause_seconds_sum",
+            "legendFormat": "GC Pause"
+          }
+        ]
+      }
+    ]
+  }
+}
